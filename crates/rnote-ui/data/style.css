@@ -247,3 +247,39 @@ toast {
     margin-left: 72px;
     margin-right: 72px;
 }
+
+/* ── Zenith-style reskin (AI fork) ─────────────────────────────
+   Softer cards, larger radii, calm canvas tint, polished overlay
+   toolbars and a refined selection color. Works in both light and
+   dark adwaita color schemes. */
+
+.canvas_scroller {
+    background-color: alpha(currentColor, 0.04);
+    border-radius: 0;
+}
+
+.overlay_toolbar,
+.overlay_toolbar_scrollable {
+    padding: 8px;
+    border-radius: 14px;
+    box-shadow: 0px 4px 14px @shade_color;
+}
+
+.sidebar_action_button,
+.cursor_picker_button {
+    border-radius: 12px;
+}
+
+.sidebar_action_button:hover,
+.cursor_picker_button:hover {
+    background-color: alpha(currentColor, 0.08);
+}
+
+/* AI Companion dialog */
+dialog.ai-companion textview {
+    border-radius: 10px;
+}
+
+dialog.ai-companion button.suggested-action {
+    font-weight: 600;
+}

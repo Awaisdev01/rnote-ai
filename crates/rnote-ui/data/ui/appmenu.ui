@@ -91,6 +91,10 @@
         </section>
         <section>
           <item>
+            <attribute name="label" translatable="yes">AI _Companion</attribute>
+            <attribute name="action">win.ai-companion</attribute>
+          </item>
+          <item>
             <attribute name="label" translatable="yes">_Print</attribute>
             <attribute name="action">win.print-doc</attribute>
           </item>

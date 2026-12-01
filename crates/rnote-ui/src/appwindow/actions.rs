@@ -37,6 +37,16 @@ impl RnAppWindow {
     /// We can then either toggle the state through activating the action, or set the state explicitly through
     /// `action.change_state(<request>)`
     pub(crate) fn setup_actions(&self) {
+        let action_ai_companion = gio::SimpleAction::new("ai-companion", None);
+        action_ai_companion.connect_activate(clone!(
+            #[weak(rename_to = appwindow)]
+            self,
+            move |_, _| {
+                dialogs::ai::dialog_ai_companion(&appwindow);
+            }
+        ));
+        self.add_action(&action_ai_companion);
+
         let action_open_settings = gio::SimpleAction::new("open-settings", None);
         self.add_action(&action_open_settings);
         let action_about = gio::SimpleAction::new("about", None);
