@@ -153,7 +153,7 @@ pub(crate) fn dialog_ai_companion(appwindow: &RnAppWindow) {
         let task_combo = task_combo.clone();
         let copy_button = copy_button.clone();
         let run_button = run_button.clone();
-        run_button.connect_clicked(move |_| {
+        run_button.clone().connect_clicked(move |_| {
                 let text = input_buffer
                     .text(&input_buffer.start_iter(), &input_buffer.end_iter(), true)
                     .trim()
