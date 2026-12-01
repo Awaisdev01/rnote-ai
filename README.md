@@ -4,6 +4,7 @@
 
 **Fork of [flxzt/rnote](https://github.com/flxzt/rnote) — sketchbook, handwriting & vector notes — with a built-in keyless AI Companion and a refined visual polish.**
 
+[![CI](https://github.com/Awaisdev01/rnote-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/Awaisdev01/rnote-ai/actions/workflows/ci.yml)
 ![platform](https://img.shields.io/badge/platform-Linux%20·%20Windows%20·%20macOS(unsupported%20upstream)-232528)
 ![framework](https://img.shields.io/badge/stack-Rust%20·%20GTK4%20·%20libadwaita-4a90d9?logo=rust)
 ![ai](https://img.shields.io/badge/AI-free%20·%20keyless%20·%20no-account-3AA655)
