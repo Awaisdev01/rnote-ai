@@ -8,7 +8,7 @@
 use crate::RnAppWindow;
 use adw::prelude::*;
 use gettextrs::gettext;
-use gtk4::{self as gtk, Button, ComboBoxText, TextView, WindowPosition, glib};
+use gtk4::{self as gtk, Button, ComboBoxText, TextView, glib};
 use tracing::{debug, error};
 
 const AI_ENDPOINT: &str = "https://text.pollinations.ai/openai";
@@ -79,7 +79,6 @@ pub(crate) fn dialog_ai_companion(appwindow: &RnAppWindow) {
         .modal(true)
         .default_width(560)
         .default_height(640)
-        .position(WindowPosition::CenterOnParent)
         .build();
     dialog.add_button(&gettext("Close"), gtk::ResponseType::Close);
 
@@ -172,7 +171,7 @@ pub(crate) fn dialog_ai_companion(appwindow: &RnAppWindow) {
                 run_button.set_sensitive(false);
                 copy_button.set_sensitive(false);
 
-                let (tx, rx) = glib::MainContext::channel::<Result<String, String>>(glib::PRIORITY_DEFAULT);
+                let (tx, rx) = glib::MainContext::default().channel::<Result<String, String>>();
                 std::thread::spawn(move || {
                     let _ = tx.send(call_ai(&prompt));
                 });
@@ -202,7 +201,7 @@ pub(crate) fn dialog_ai_companion(appwindow: &RnAppWindow) {
     // Copy
     {
         let buffer = buffer.clone();
-        let clipboard = appwindow.display().clipboard();
+        let clipboard = gtk::prelude::RootExt::display(appwindow).clipboard();
         copy_button.connect_clicked(move |_| {
             let text = buffer
                 .text(&buffer.start_iter(), &buffer.end_iter(), true)
