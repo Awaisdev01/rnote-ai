@@ -11,6 +11,7 @@ version.workspace = true
 
 [dependencies]
 ureq = { version = "2.10", features = ["json"] }
+blocking = "1"
 rnote-compose = { workspace = true }
 rnote-engine = { workspace = true, features = ["ui"] }
 

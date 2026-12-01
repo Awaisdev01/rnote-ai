@@ -176,7 +176,7 @@ pub(crate) fn dialog_ai_companion(appwindow: &RnAppWindow) {
                 let copy_c = copy_button.clone();
                 glib::spawn_future_local(async move {
                     // run the blocking HTTP call on the glib thread pool
-                    let result = glib::spawn_blocking(move || call_ai(&prompt)).await;
+                    let result = blocking::unblock(move || call_ai(&prompt)).await;
                     run_c.set_sensitive(true);
                     match result {
                         Ok(content) => {
