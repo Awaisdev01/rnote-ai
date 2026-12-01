@@ -54,7 +54,10 @@ fn call_ai(prompt: &str) -> Result<String, String> {
         .map_err(|e| match e {
             ureq::Error::Status(code, resp) => {
                 let body = resp.into_string().unwrap_or_default();
-                format!("HTTP {code}: {}", body.chars().take(300).collect::<String>())
+                format!(
+                    "HTTP {code}: {}",
+                    body.chars().take(300).collect::<String>()
+                )
             }
             other => format!("network error: {other}"),
         })?;
