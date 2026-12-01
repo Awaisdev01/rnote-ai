@@ -162,7 +162,7 @@ pub(crate) fn dialog_ai_companion(appwindow: &RnAppWindow) {
                     return;
                 }
                 let task = TASKS
-                    .get(task_combo.active() as usize)
+                    .get(task_combo.active().unwrap_or_default() as usize)
                     .map(|(_, prefix)| *prefix)
                     .unwrap_or(TASKS[0].1);
                 let prompt = format!("{task}{text}");
@@ -171,30 +171,24 @@ pub(crate) fn dialog_ai_companion(appwindow: &RnAppWindow) {
                 run_button.set_sensitive(false);
                 copy_button.set_sensitive(false);
 
-                let (tx, rx) = glib::MainContext::default().channel::<Result<String, String>>();
-                std::thread::spawn(move || {
-                    let _ = tx.send(call_ai(&prompt));
-                });
                 let buffer_c = buffer.clone();
                 let run_c = run_button.clone();
                 let copy_c = copy_button.clone();
-                rx.attach(
-                    None,
-                    move |result| {
-                        run_c.set_sensitive(true);
-                        match result {
-                            Ok(content) => {
-                                buffer_c.set_text(&content);
-                                copy_c.set_sensitive(true);
-                            }
-                            Err(e) => {
-                                error!("AI companion request failed: {e}");
-                                buffer_c.set_text(&gettext("⚠️ The AI request failed. Check your internet connection and try again."));
-                            }
+                glib::spawn_future_local(async move {
+                    // run the blocking HTTP call on the glib thread pool
+                    let result = glib::spawn_blocking(move || call_ai(&prompt)).await;
+                    run_c.set_sensitive(true);
+                    match result {
+                        Ok(content) => {
+                            buffer_c.set_text(&content);
+                            copy_c.set_sensitive(true);
                         }
-                        glib::ControlFlow::Break
-                    },
-                );
+                        Err(e) => {
+                            error!("AI companion request failed: {e}");
+                            buffer_c.set_text(&gettext("⚠️ The AI request failed. Check your internet connection and try again."));
+                        }
+                    }
+                });
             });
     }
 
